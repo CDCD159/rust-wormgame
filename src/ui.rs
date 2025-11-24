@@ -59,7 +59,7 @@ pub fn draw_start_menu(ai_count: &mut usize) -> Option<Scene> {
 
     // 현재 숫자 표시
     let count_str = format!("{}", ai_count);
-    draw_centered_text(&count_str, base_y + 50.0, 50.0, PLAYER_COLOR);
+    draw_centered_text(&count_str, base_y + 75.0, 50.0, PLAYER_COLOR);
 
     // 버튼 배치 계산
     let center_x = screen_width() / 2.0;
@@ -157,7 +157,7 @@ pub fn draw_game_over(is_win: bool, score: usize) -> Option<Scene> {
     let (msg, color) = if is_win {
         ("VICTORY!", WIN_COLOR)
     } else {
-        ("DEFEAT...", LOSE_COLOR)
+        ("DEFEAT!", LOSE_COLOR)
     };
     draw_centered_text(msg, 150.0, 80.0, color);
     

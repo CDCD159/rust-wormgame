@@ -10,7 +10,7 @@ pub const INIT_WORM_LENGTH: usize = 4; // L: 초기 지렁이 길이
 pub const SPAWN_SLOTS_PER_SIDE: i32 = 4; // M: 한쪽 변의 스폰 슬롯 개수
 pub const MAX_AI_COUNT: usize = (SPAWN_SLOTS_PER_SIDE * 2 - 1) as usize; // 최대 AI 수 (2M - 1)
 pub const FOOD_SPAWN_INTERVAL: f64 = 3.0; // K: 먹이 생성 주기 (초)
-pub const MOVE_INTERVAL: f64 = 0.5; // 지렁이가 한 칸을 이동하는데 걸리는 시간 (초)
+pub const MOVE_INTERVAL: f64 = 0.3; // 지렁이가 한 칸을 이동하는데 걸리는 시간 (초)
 
 // 색상 설정
 pub const PLAYER_COLOR: Color = GREEN;
