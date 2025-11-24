@@ -19,7 +19,9 @@ cargo run --release
 
 ## 개발 환경
 - Language: Rust
-- Library: Macroquad
+- Library
+    - Macroquad
+    - Rand
 
 ## 구현할 기능 목록
 ### 시작 화면
