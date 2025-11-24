@@ -1,8 +1,8 @@
-use macroquad::color::{Color, BLUE, GREEN, ORANGE, RED, YELLOW};
+use macroquad::color::{Color, GREEN, RED, YELLOW, WHITE, BLACK};
 
 // 맵 및 화면 설정
-pub const GRID_SIZE: i32 = 32; // N: 격자 크기 (20x20)
-pub const CELL_SIZE: f32 = 30.0; // 화면에 그릴 격자 한 칸의 크기
+pub const GRID_SIZE: i32 = 32; // N: 격자 크기
+pub const CELL_SIZE: f32 = 20.0; // 화면에 그릴 격자 한 칸의 크기
 pub const SCREEN_SIZE: f32 = GRID_SIZE as f32 * CELL_SIZE; // 전체 화면 크기
 
 // 게임 플레이 설정
@@ -17,7 +17,7 @@ pub const PLAYER_COLOR: Color = GREEN;
 pub const AI_COLOR: Color = RED;
 pub const FOOD_COLOR: Color = YELLOW;
 pub const WALL_COLOR: Color = BLACK;
-pub const BACKGROUND_COLOR: Color = macroquad::color::WHITE;
-pub const TEXT_COLOR: Color = macroquad::color::BLACK;
+pub const BACKGROUND_COLOR: Color = WHITE;
+pub const TEXT_COLOR: Color = BLACK;
 pub const WIN_COLOR: Color = GREEN;
 pub const LOSE_COLOR: Color = RED;
