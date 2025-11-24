@@ -1,4 +1,4 @@
-use macroquad::color::{Color, GREEN, RED, YELLOW, WHITE, BLACK};
+use macroquad::color::{Color, GREEN, RED, YELLOW, WHITE, BLACK, LIGHTGRAY};
 
 // 맵 및 화면 설정
 pub const GRID_SIZE: i32 = 32; // N: 격자 크기
@@ -16,6 +16,7 @@ pub const MOVE_INTERVAL: f64 = 0.5; // 지렁이가 한 칸을 이동하는데 �
 pub const PLAYER_COLOR: Color = GREEN;
 pub const AI_COLOR: Color = RED;
 pub const FOOD_COLOR: Color = YELLOW;
+pub const GRID_LINE_COLOR: Color = LIGHTGRAY;
 pub const WALL_COLOR: Color = BLACK;
 pub const BACKGROUND_COLOR: Color = WHITE;
 pub const TEXT_COLOR: Color = BLACK;
