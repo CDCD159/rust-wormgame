@@ -51,11 +51,11 @@ pub fn draw_start_menu(ai_count: &mut usize) -> Option<Scene> {
     clear_background(BACKGROUND_COLOR);
 
     // 제목
-    draw_centered_text("WORM GAME", 150.0, 60.0, TEXT_COLOR);
+    draw_centered_text(TITLE_TEXT, 150.0, 60.0, TEXT_COLOR);
 
     // AI 설정 GUI
     let base_y = 300.0;
-    draw_centered_text("AI WORMS COUNT", base_y, 30.0, TEXT_COLOR);
+    draw_centered_text(AI_COUNT_LABEL, base_y, 30.0, TEXT_COLOR);
 
     // 현재 숫자 표시
     let count_str = format!("{}", ai_count);
@@ -67,21 +67,21 @@ pub fn draw_start_menu(ai_count: &mut usize) -> Option<Scene> {
     let spacing = 70.0;
 
     // [-] 버튼 (중앙에서 왼쪽으로 spacing만큼 이동)
-    if draw_custom_button("-", center_x - spacing - btn_size, base_y + 40.0, btn_size, btn_size) {
+    if draw_custom_button(BTN_MINUS, center_x - spacing - btn_size, base_y + 40.0, btn_size, btn_size) {
         if *ai_count > 1 {
             *ai_count -= 1;
         }
     }
     
     // [+] 버튼 (중앙에서 오른쪽으로 spacing만큼 이동)
-    if draw_custom_button("+", center_x + spacing, base_y + 40.0, btn_size, btn_size) {
+    if draw_custom_button(BTN_PLUS, center_x + spacing, base_y + 40.0, btn_size, btn_size) {
         if *ai_count < MAX_AI_COUNT {
             *ai_count += 1;
         }
     }
 
     // 시작 버튼
-    if draw_centered_button("GAME START", 500.0, 250.0, 60.0) {
+    if draw_centered_button(BTN_START, 500.0, 250.0, 60.0) {
         let world = GameWorld::new(*ai_count);
         return Some(Scene::Playing(world));
     }
@@ -155,23 +155,23 @@ pub fn draw_game_over(is_win: bool, score: usize) -> Option<Scene> {
 
     // 결과 메시지
     let (msg, color) = if is_win {
-        ("VICTORY!", WIN_COLOR)
+        (MSG_VICTORY, WIN_COLOR)
     } else {
-        ("DEFEAT!", LOSE_COLOR)
+        (MSG_DEFEAT, LOSE_COLOR)
     };
     draw_centered_text(msg, 150.0, 80.0, color);
     
     // 플레이어 지렁이의 최종 길이
-    let score_text = format!("FINAL LENGTH: {}", score);
+    let score_text = format!("{}{}", SCORE_PREFIX, score);
     draw_centered_text(&score_text, 250.0, 40.0, TEXT_COLOR);
 
     // 다시하기 버튼
-    if draw_centered_button("PLAY AGAIN", 400.0, 250.0, 60.0) {
+    if draw_centered_button(BTN_RETRY, 400.0, 250.0, 60.0) {
         return Some(Scene::StartMenu);
     }
 
     // 종료 버튼
-    if draw_centered_button("QUIT", 500.0, 250.0, 60.0) {
+    if draw_centered_button(BTN_QUIT, 500.0, 250.0, 60.0) {
         std::process::exit(0);
     }
 

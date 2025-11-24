@@ -22,3 +22,17 @@ pub const BACKGROUND_COLOR: Color = WHITE;
 pub const TEXT_COLOR: Color = BLACK;
 pub const WIN_COLOR: Color = GREEN;
 pub const LOSE_COLOR: Color = RED;
+
+// 시작 화면
+pub const TITLE_TEXT: &str = "WORM GAME";
+pub const AI_COUNT_LABEL: &str = "AI WORMS COUNT";
+pub const BTN_MINUS: &str = "-";
+pub const BTN_PLUS: &str = "+";
+pub const BTN_START: &str = "GAME START";
+
+// 종료 화면
+pub const MSG_VICTORY: &str = "VICTORY!";
+pub const MSG_DEFEAT: &str = "DEFEAT!";
+pub const SCORE_PREFIX: &str = "FINAL LENGTH: ";
+pub const BTN_RETRY: &str = "PLAY AGAIN";
+pub const BTN_QUIT: &str = "QUIT";

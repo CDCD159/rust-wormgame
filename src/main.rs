@@ -6,12 +6,12 @@ mod ui;
 
 use macroquad::prelude::*;
 use state::{GameState, Scene};
-use constants::SCREEN_SIZE;
+use crate::constants::*;
 
 // 게임이 실행될 때 창의 크기, 제목, 크기 조절 가능 여부를 설정하는 헬퍼 함수
 fn window_conf() -> Conf {
     Conf {
-        window_title: "Worm Game".to_owned(),
+        window_title: TITLE_TEXT.to_owned(),
         window_width: SCREEN_SIZE as i32,
         window_height: SCREEN_SIZE as i32,
         window_resizable: false, // 사용자가 마우스로 창 크기를 조절하지 못하게 막음 (맵 깨짐 방지)
@@ -68,7 +68,7 @@ async fn main() {
                     next_scene = Some(Scene::GameOver(is_win, score));
                 }
             }
-            
+
             // 종료 화면
             Scene::GameOver(is_win, score) => {
                 if let Some(scene) = ui::draw_game_over(*is_win, *score) {
